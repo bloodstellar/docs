@@ -1,0 +1,56 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pages:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: docs
+      - uses: actions/checkout@v7
+        with:
+          repository: bloodstellar/core
+          ref: v0.1.0
+          path: core
+      - uses: actions/checkout@v7
+        with:
+          repository: bloodstellar/sdk
+          ref: v0.1.0
+          path: sdk
+      - run: python3 docs/tools/check.py
+
+  # does what the first page tells a newcomer to do, in the same order
+  first-contract:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: docs
+      - uses: actions/checkout@v7
+        with:
+          repository: bloodstellar/sdk
+          ref: v0.1.0
+          path: sdk
+      - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.28
+        with:
+          working-directory: sdk
+      - run: |
+          brew install lld
+          echo "$(brew --prefix lld)/bin" >> "$GITHUB_PATH"
+      - run: |
+          blood build contract.main -o out/contract
+          echo "$PWD/out" >> "$GITHUB_PATH"
+          echo "LIBRARY_PATH=$(sh tools/host.sh)" >> "$GITHUB_ENV"
+        working-directory: sdk
+      - run: |
+          python3 docs/tools/check.py project hello
+          cd hello
+          blood pkg lock
+          blood test
+          contract build hello
