@@ -27,7 +27,7 @@ Blood is pre-alpha, and nobody has audited this code. It is for learning, for te
 
 ## The node
 
-[Its page](core/node.md#limits) has them: it is not a validator, cannot send transactions, and only knows the newest state.
+[Its page](core/node.md#limits) has them: it is not a validator, cannot send transactions, and keeps only the newest state and the last 72 ledgers.
 
 ## The live view
 

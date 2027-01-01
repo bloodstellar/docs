@@ -39,7 +39,8 @@ It answers JSON-RPC like the official server, for programs on the same computer 
 
 | Method | What is different from the official server |
 |---|---|
-| `getHealth` | An error if the state is more than 20 s old. Only the newest ledger is kept |
+| `getHealth` | An error if the state is more than 20 s old. The oldest ledger is the first that `getLedgers` can tell |
+| `getLedgers` | Only the last 72 ledgers, which are about six minutes, and only those since the start. See [the whole record](#the-whole-record) |
 | `getNetwork` | Has no `friendbotUrl` |
 | `getLatestLedger` | Without the header and the metadata |
 | `getLedgerEntries` | Nothing |
@@ -54,9 +55,37 @@ const account = await server.getAccount("G...");
 const estimate = await server.simulateTransaction(transaction);
 ```
 
-It cannot send transactions, and it knows no history. For that there is [the RPC server](rpc.md), or any public one.
+It cannot send transactions, and it knows no more history than that. For that there is [the RPC server](rpc.md), or any public one.
 
 **The next ledger.** The official server tries a call as if it were in the last ledger again. This one tries it as part of the next, where a real call would be at the earliest. A contract that looks at the time sees one that is some seconds later, and a call that makes an entry last longer may have to pay for one more ledger.
+
+## The whole record
+
+`getLedgers` gives each ledger with its `metadataXdr`: every transaction with its result, all entries that it changed as they were before and after, its events, and what contracts reported on the way. Programs that index the network read exactly this.
+
+It is the same as from a server that runs stellar-core, with two exceptions. Rare failures may be explained in fewer words, as not every message of the official host is written here yet. And the official core can add `core_metrics`, which are measurements of the server that wrote them, such as the nanoseconds that a call took there. This node leaves those out.
+
+A program that reads from here should be able to read from somewhere else too. After a restart the node has only the ledgers since then.
+
+## How it differs from the official node
+
+The official node is [stellar-core](https://github.com/stellar/stellar-core), and for programs [stellar-rpc](https://github.com/stellar/stellar-rpc), which runs a stellar-core inside. They do much more:
+
+| | This node | stellar-core and stellar-rpc |
+|---|---|---|
+| Votes, relays, sends transactions | No | Yes |
+| Serves history | The last 72 ledgers | stellar-rpc: 7 days as it comes, and more if you want |
+| State on disk | The bucket files of the network with a small index | The same idea: stellar-core too reads entries straight from its bucket files |
+| Database | None | SQL for some data in stellar-core, SQLite in stellar-rpc |
+| Answers about the state | In the process that closes the ledgers | stellar-rpc asks its stellar-core |
+| Tries a call as part of | The next ledger | The last ledger |
+| Setup | One program, a folder and a port | A configuration with a quorum set and archives |
+| What to have | 40 GB of disk and 3 GB of memory free, as measured here | [stellar-core](https://developers.stellar.org/docs/validators/admin-guide/prerequisites): 8 CPUs, 16 GB of memory, 100 GB of disk. [stellar-rpc](https://developers.stellar.org/docs/data/apis/rpc/admin-guide/prerequisites) for 7 days: 8 CPUs, 32 GB, 350 GB |
+| In use | Since January 2027, by its authors | For years, by the whole network |
+
+The last but one row does not compare like with like: theirs is what Stellar recommends, with room to spare and for more work, and ours is what we saw. We have not run both on the same computer, so we cannot say which one is faster.
+
+What this node adds is a second opinion. It shares no code with stellar-core, for contracts neither, and still has to come to the same hash every five seconds. Where the two differ, one of them has a mistake.
 
 ## How it works
 
@@ -73,12 +102,16 @@ In a program of your own, `stellar.node.Node` does all of this. `follow/` is an 
 
 - **Each ledger** is compared with the network while the node runs, as said above. In the first hours on mainnet, on 2027-01-01, 1,414 ledgers were closed live and all had the right hash.
 - **The answers** were compared with those of a public server, with calls that others had just sent. Where both tried the same call at the same ledger, results, errors, resources and fees were the same, except for [what comes from the next ledger](#ask-it).
+- **The whole record** was compared with that of a public server for 68 ledgers of mainnet with 14,746 transactions, 4,104 of them calls, piece by piece. All were the same but for `core_metrics`.
 - **Missed ledgers, broken downloads and files with the wrong content** are in the tests of `live/` and `follow/`.
 
-Repeat the second one with a node that runs:
+Repeat the second and the third one with a node that runs:
 
 ```sh
 python3 bench/node/compare.py http://localhost:8000 https://mainnet.sorobanrpc.com
+
+python3 bench/node/records.py http://localhost:8000 https://mainnet.sorobanrpc.com out/records
+out/apply-bench records out/records/ours.json out/records/theirs.json
 ```
 
 On an Apple M5 Pro a ledger of mainnet takes 70 to 250 ms, and is there 1.5 to 3 s after its time, most of which is the vote and the way here. A call was tried in 6 ms at the median. The node takes up to 2.1 GB of memory.
