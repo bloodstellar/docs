@@ -4,6 +4,7 @@ Each package does one thing and knows only the ones below it, so you can take a 
 
 ```mermaid
 flowchart TB
+  node["node: follows a network"] --> apply
   apply["apply: closes ledgers"] --> buckets["buckets: hashes the state"]
   apply --> tx["tx: transactions and signatures"]
   host["host: the official host, to compare"] --> apply
@@ -28,6 +29,8 @@ flowchart TB
 3. Calls of contracts go to `stellar.machine`. It knows the rules and prices of each version from 20 to 30, since a call from two years ago has to do what it did then.
 4. `stellar.buckets` puts what has changed into the bucket list. The hash of that list goes into the header of the ledger.
 5. The hash of the header sums up everything, so one number tells if all of it was right.
+
+[`follow`](node.md) does all of this with mainnet, except for the first step: it waits for the validators to agree.
 
 ## Where contracts run
 
