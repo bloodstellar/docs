@@ -1,6 +1,6 @@
 # Testing
 
-`stellar.testing` gives a test a network in memory, where people and contracts have names. The official host runs the contracts, so what happens in a test happens on the network too.
+`stellar.testing` gives a test a network in memory, where people and contracts have names. The contracts run in [`stellar.machine`](../core/machine.md), which has the rules and prices of the network, so what happens in a test happens there too.
 
 <!-- sdk/examples/token/token_tests.blood -->
 ```blood

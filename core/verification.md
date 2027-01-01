@@ -6,10 +6,9 @@ It is checked in three ways: on the public networks, by stellar-core itself, and
 
 ## On the public networks
 
-This builds futurenet anew from its first ledger, with nothing but its transactions and the decisions of its validators, and compares every header with the one that the network has. It needs Rust for the host, downloads 230 MB and then takes 23 to 25 s on an Apple M5 Pro:
+This builds futurenet anew from its first ledger, with nothing but its transactions and the decisions of its validators, and compares every header with the one that the network has. Contracts run in Blood too, so it needs no Rust. It downloads 230 MB and then takes 21 to 25 s on an Apple M5 Pro:
 
 ```sh
-sh host/native/build.sh
 blood build apply_bench.main -o out/apply-bench --release --opt 2
 sh bench/history.sh data/futurenet 602239
 out/apply-bench replay data/futurenet

@@ -1,25 +1,22 @@
 # Your first contract
 
-This page takes a counter from an empty folder to testnet. It takes about ten minutes, most of it waiting for Rust.
+This page takes a counter from an empty folder to testnet.
 
 ## What you need
 
 - [Blood](https://github.com/anomalyco/blood) 0.0.30, on a Mac with Apple silicon or on Linux with x86_64
 - `wasm-ld`, from [LLD](https://lld.llvm.org) 23 or newer: `brew install lld`, or `clang-23` and `lld-23` from [apt.llvm.org](https://apt.llvm.org) on Ubuntu, whose own LLVM is too old. Homebrew does not put it on your path, so run `export PATH="$(brew --prefix lld)/bin:$PATH"` too.
-- [Rust](https://rustup.rs) and git, to build the official contract host for the tests
+- git
 
 ## Get the tools
 
 ```sh
-git clone --branch v0.2.0 https://github.com/bloodstellar/sdk
+git clone --branch v0.3.0 https://github.com/bloodstellar/sdk
 cd sdk
 blood build contract.main -o out/contract
 export PATH="$PWD/out:$PATH"
-export LIBRARY_PATH=$(sh tools/host.sh)
 cd ..
 ```
-
-The last export tells the linker where the host is. It takes two minutes the first time and is needed for tests only.
 
 ## Start a project
 
@@ -39,16 +36,15 @@ Package {
   deps: [
     Dep {
       name: "stellar.sdk"
-      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.2.0", path: "lib" }
+      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.3.0", path: "lib" }
       allow_ffi: true
     }
   ]
   test_deps: [
     Dep {
       name: "stellar.testing"
-      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.2.0", path: "testing" }
+      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.3.0", path: "testing" }
       caps: [.Env, .Fs, .Process]
-      allow_ffi: true
     }
   ]
   test_caps: [.Env, .Fs, .Process]
@@ -57,11 +53,6 @@ Package {
       via: ["stellar.testing", "stellar.build"]
       source: .Git { url: "https://github.com/bloodstellar/sdk.git", path: "build" }
       caps: [.Env, .Fs, .Process]
-    }
-    Grant {
-      via: ["stellar.testing", "stellar.host"]
-      source: .Git { url: "https://github.com/bloodstellar/core.git", path: "host" }
-      allow_ffi: true
     }
   ]
 }
@@ -134,7 +125,7 @@ blood test
 contract build hello
 ```
 
-`contract build` writes `out/contracts/hello.wasm`, which has 498 bytes. The linker may warn that it does not find a folder in Blood's cache. That is fine as long as `LIBRARY_PATH` is set.
+`contract build` writes `out/contracts/hello.wasm`, which has 498 bytes.
 
 ## Put it on testnet
 

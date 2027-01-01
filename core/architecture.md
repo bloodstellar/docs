@@ -6,7 +6,7 @@ Each package does one thing and knows only the ones below it, so you can take a 
 flowchart TB
   apply["apply: closes ledgers"] --> buckets["buckets: hashes the state"]
   apply --> tx["tx: transactions and signatures"]
-  host["host: contracts in the official host"] --> apply
+  host["host: the official host, to compare"] --> apply
   machine["machine: contracts in Blood"] --> apply
   machine --> engine["engine: runs WebAssembly"]
   buckets --> state["state: entries of the ledger"]
@@ -25,13 +25,13 @@ flowchart TB
 
 1. `stellar.scp` agrees with other nodes on what goes into the next ledger. `watch` does not take part, and only listens.
 2. `stellar.apply` takes the transactions of that ledger, charges their fees, and runs them in the order of the network, with the rules that the protocol version of this ledger has. Then it makes the upgrades that the validators agreed on.
-3. Calls of contracts go to `stellar.host`. It links ten versions of the official host, since a call from two years ago has to do what it did then.
+3. Calls of contracts go to `stellar.machine`. It knows the rules and prices of each version from 20 to 30, since a call from two years ago has to do what it did then.
 4. `stellar.buckets` puts what has changed into the bucket list. The hash of that list goes into the header of the ledger.
 5. The hash of the header sums up everything, so one number tells if all of it was right.
 
-## What is not written in Blood
+## Where contracts run
 
-When ledgers are applied, contracts run in `soroban-env-host`, the official host in Rust, as they do in stellar-core. There is [a machine for them in Blood](machine.md) too, which is only used if you ask for it. What happens around a call is in Blood: footprints, limits, fees, rent, stages, restoring, and the search for entries that nobody pays for. Blood's own TLS and cryptography do the rest.
+`stellar.apply` does not say what runs a contract. It asks the service `Contracts`, and the program provides one: `stellar.machine.Machine`, which is [written in Blood](machine.md), or `stellar.host.Hosts`, the official host in Rust that stellar-core uses too. Here the second is only for comparing. All that happens around a call is the same code with both: footprints, limits, fees, rent, stages, restoring, and the search for entries that nobody pays for.
 
 ## Generated code
 

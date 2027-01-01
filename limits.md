@@ -13,14 +13,14 @@ Blood is pre-alpha, and nobody has audited this code. It is for learning, for te
 - A contract writes what it logs into its file, where the official SDK leaves logs out of finished ones. Take them out before the last build.
 - A function of a contract cannot be called `try_x` if there is an `x` next to it.
 - Programs reach a network through Blood's own TLS, which calls itself unaudited.
-- The tests need the official host, which has to be built with Rust once.
+- Tests and the network on your computer run contracts in `stellar.machine`, not in the official host. The two were the same in everything that was [compared](core/machine.md#what-was-compared), but try a contract on testnet before you rely on it.
 - It was made on a Mac with Apple silicon. On Linux only the automatic checks run, on x86_64, and nobody has tried Windows.
-
 - Contracts and their tests need the version of Blood that the release names. `blood` finds it by itself if it is installed or may be downloaded.
 
 ## Contracts without the official host
 
-- `stellar.machine` does calls. Ledgers are still applied with the official host, and `sdk` tests with it too.
+- It does calls of protocol 20 and later, the first version with contracts. A new version of the protocol has to be written here first, while the official host comes with it.
+- A call that is only tried can go on here where the official host gives up. That one also counts work that nobody pays for, such as its reports, and stops at a limit for it. In a ledger this makes no difference.
 - Little of protocol 20 and 21 is left on mainnet: 17 and 45 calls could be compared. The rest of the evidence for these two is made up.
 - The network's build of version 25 was not looked at: if it stops at sums in Poseidon that overflow, the machine would differ there.
 - `stellar.curves` and `stellar.lattice` are for public data only. How long they take depends on the numbers.

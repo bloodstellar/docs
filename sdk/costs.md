@@ -25,7 +25,7 @@ blood build bench.sdk.main -o out/bench-sdk
 out/bench-sdk out/contracts out/rust
 ```
 
-These numbers come from the official host, which counts the same on every computer.
+These numbers were measured with the official host. The program now runs on `stellar.machine`, which counts the same, on every computer.
 
 ## Do both do the same?
 
