@@ -65,3 +65,23 @@ python3 bench/rpc/run.py 8000 8001       # how fast are they?
 ```
 
 For 32 connections, start the servers with `out/rpc data/recent 8000 4` and `GOMAXPROCS=4 out/official-rpc ...`, and add `32` to the last command.
+
+## Contracts
+
+One call of a small counter, in `stellar.machine` and in the official host of the same version, measured on 2027-01-01 with Blood 0.0.30. Microseconds.
+
+| Protocol | Blood | Official |
+|---|---|---|
+| 20 | 4.9 | 15.9 |
+| 25 | 3.7 | 10.8 |
+| 30 | 3.5 | 11.2 |
+
+- **This is one small contract.** Others were not measured, and larger ones may look different.
+- **Not everything is faster.** In contracts that do one thing over and over, searching a list and reading a map took about 1.6 times as long as in the official host, and extending lifetimes 1.2 times.
+
+To repeat this:
+
+```sh
+out/machine speed bench/town/contracts/counter.wasm 30
+out/machine unpaid all
+```

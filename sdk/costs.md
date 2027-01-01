@@ -5,13 +5,13 @@ Four examples and `exercise`, a contract that uses all types, with twins in Rust
 | Contract | Bytes, Blood | Rust | Lumens to put it on the ledger, Blood | Rust | Instructions of a call, Blood | Rust |
 |---|---|---|---|---|---|---|
 | counter, `increment` | 498 | 726 | 1.62 | 1.79 | 142,804 | 279,123 |
-| token, `transfer` | 6,296 | 7,062 | 8.22 | 9.95 | 1,320,233 | 1,477,780 |
-| pool, `swap` | 8,605 | 9,357 | 11.46 | 13.63 | 2,217,225 | 2,350,827 |
-| account, `pay` | 5,324 | 6,681 | 5.72 | 6.81 | 2,337,348 | 2,459,104 |
-| exercise, `everything` | 13,264 | 16,144 | 16.65 | 22.14 | 689,267 | 747,766 |
+| token, `transfer` | 6,250 | 7,062 | 8.19 | 9.95 | 1,320,122 | 1,477,780 |
+| pool, `swap` | 8,623 | 9,357 | 11.50 | 13.63 | 2,217,097 | 2,350,615 |
+| account, `pay` | 5,279 | 6,681 | 5.65 | 6.81 | 2,337,225 | 2,458,993 |
+| exercise, `everything` | 13,199 | 16,144 | 16.49 | 22.14 | 689,602 | 747,766 |
 
 - **Putting it on the ledger is where money is saved.** What a call costs is nearly all rent and writing, which is the same in both languages. The difference is less than 0.00001 lumens a call.
-- **The gain comes from the last step, not from the language.** The network charges for a file by the memory that it takes there, which depends on the number of instructions, functions and imports more than on bytes. `contract build` rewrites what the compiler has made by these prices. Before that step most of these contracts would cost more than their twins, and after it they cost 9 to 25% less.
+- **The gain comes from the last step, not from the language.** The network charges for a file by the memory that it takes there, which depends on the number of instructions, functions and imports more than on bytes. `contract build` rewrites what the compiler has made by these prices. Before that step most of these contracts would cost more than their twins, and after it they cost 10 to 26% less.
 - **That step works for other languages too.** `contract shrink FILE SMALLER` saves 0.3 to 8% of that memory for the twins in Rust, which have been through the official optimizer. For 191 contracts of mainnet it is 7% in all, 3% for the one in the middle, and up to 57% for those that nobody had optimized.
 
 To repeat this in `sdk`, with `stellar-cli`:

@@ -33,3 +33,16 @@ Against a live node this tells the handshake is right (the node completes it and
 - A testnet node, 18 seconds: 54 votes from 3 validators, all verified.
 
 The handshake matches stellar-core down to the bytes: the node accepts our certificate and we verify the code on its authenticated reply. A node passes a `PEERS` list of other nodes, which the listener prints. The public seed cores at `core-live-a.stellar.org` are usually full and answer with an `ERR_LOAD` drop after the handshake; point the listener at a full node or a testnet core to hear votes. It takes a host name or an IP; name resolution needs the host to be reachable by name.
+
+## See the network live
+
+`live` shows a public network in a terminal as one of its nodes tells of it, without an RPC server: transactions that wait, votes of validators, and ledgers as soon as the usual validators have signed them. It connects by itself, and `q` leaves.
+
+```sh
+blood build view.main -o out/live --release --opt 2
+out/live                    # mainnet
+out/live testnet
+out/live text mainnet 60    # one line for each piece of news, for 60 seconds
+```
+
+It listens only: it never votes, and passes nothing on. Hosts with their ports after the name of the network take the place of the public nodes that it tries. In a program, `stellar.live.Feed` gives the same news one by one.

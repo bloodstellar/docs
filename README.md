@@ -7,7 +7,7 @@
 
 # docs
 
-Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, and what was measured. These pages describe release 0.1.0 of `core` and `sdk`.
+Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, and what was measured. These pages describe release 0.2.0 of `core` and `sdk`.
 
 ## Contracts
 
@@ -25,8 +25,9 @@ Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, 
 3. [An RPC server](core/rpc.md)
 4. [Consensus, and listening to the network](core/consensus.md)
 5. [Checking the archive](core/archive.md)
-6. [How it is checked](core/verification.md): closing ledgers, against the public networks and stellar-core
-7. [Benchmarks](core/benchmarks.md)
+6. [Contracts without the official host](core/machine.md): the engine and the machine in Blood
+7. [How it is checked](core/verification.md): closing ledgers, against the public networks and stellar-core
+8. [Benchmarks](core/benchmarks.md)
 
 ## For both
 
@@ -35,7 +36,7 @@ Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, 
 
 ## Changing these pages
 
-`python3 tools/check.py` checks the links, and that code shown here is the code in `core` and `sdk`, which it expects next to this repository. See [CONTRIBUTING](https://github.com/bloodstellar/.github/blob/main/CONTRIBUTING.md).
+`python3 tools/check.py` checks the links, and that code shown here is the code in `core` and `sdk`, which it expects next to this repository. `python3 tools/check.py project hello` compares the first page with a project that `contract new hello` has made. See [CONTRIBUTING](https://github.com/bloodstellar/.github/blob/main/CONTRIBUTING.md).
 
 ## License
 
