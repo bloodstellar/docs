@@ -23,7 +23,7 @@ Without a port it only follows. A number of seconds after the port ends it by it
 
 ## How it knows that it is right
 
-A node that is told the wrong thing, or that gets a single entry wrong, should notice. So nothing is taken on trust:
+A node that is told the wrong thing, or that gets a single entry wrong, should notice:
 
 1. Two nodes of the network tell it what the validators agreed on. It counts only if [the usual validators](../limits.md#the-live-view) have signed it.
 2. It applies the transactions itself, contracts too, and works out the hash of the ledger, which sums up the results and the whole state.
@@ -72,7 +72,7 @@ In a program of your own, `stellar.node.Node` does all of this. `follow/` is an 
 ## How it was checked
 
 - **Each ledger** is compared with the network while the node runs, as said above. In the first hours on mainnet, on 2027-01-01, 1,414 ledgers were closed live and all had the right hash.
-- **The answers** were compared with those of a public server, with calls that others had just sent. Where both tried the same call at the same ledger, results, errors and resources were the same, and so were the fees, except for what comes from the next ledger.
+- **The answers** were compared with those of a public server, with calls that others had just sent. Where both tried the same call at the same ledger, results, errors, resources and fees were the same, except for [what comes from the next ledger](#ask-it).
 - **Missed ledgers, broken downloads and files with the wrong content** are in the tests of `live/` and `follow/`.
 
 Repeat the second one with a node that runs:
