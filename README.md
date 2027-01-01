@@ -7,7 +7,7 @@
 
 # docs
 
-Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, and what was measured. These pages describe release 0.3.0 of `core` and `sdk`.
+Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, and what was measured. These pages describe release 0.4.0 of `core` and 0.3.0 of `sdk`.
 
 ## Contracts
 
@@ -22,12 +22,13 @@ Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, 
 
 1. [How it fits together](core/architecture.md)
 2. [Reading ledgers](core/reading.md)
-3. [An RPC server](core/rpc.md)
-4. [Consensus, and listening to the network](core/consensus.md)
-5. [Checking the archive](core/archive.md)
-6. [Contracts without the official host](core/machine.md): the engine and the machine in Blood
-7. [How it is checked](core/verification.md): closing ledgers, against the public networks and stellar-core
-8. [Benchmarks](core/benchmarks.md)
+3. [A node that follows mainnet](core/node.md)
+4. [An RPC server](core/rpc.md)
+5. [Consensus, and listening to the network](core/consensus.md)
+6. [Checking the archive](core/archive.md)
+7. [Contracts without the official host](core/machine.md): the engine and the machine in Blood
+8. [How it is checked](core/verification.md): closing ledgers, against the public networks and stellar-core
+9. [Benchmarks](core/benchmarks.md)
 
 ## For both
 

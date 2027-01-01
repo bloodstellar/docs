@@ -6,7 +6,7 @@ Blood is pre-alpha, and nobody has audited this code. It is for learning, for te
 
 - On the public networks, no ledgers of the versions 10 to 23 and 26 to 29 have been closed whole, down to the hash of the header. In these versions that was only done with [made-up networks](core/verification.md#by-stellar-core-itself).
 - The ledger that took mainnet to version 24 has not been closed itself. The engine makes the repair that belongs to it as stellar-core does, but that was shown in made-up networks.
-- The whole state is held in memory, and entries that are gone keep their place in it. That is enough for testnet and futurenet, not for mainnet today.
+- `apply-bench` holds the whole state in memory, and entries that are gone keep their place in it. That is enough for futurenet and for the early ledgers of testnet and mainnet. Only [the node](core/node.md) keeps the state on disk, as today's mainnet needs it.
 
 ## Contracts
 
@@ -25,6 +25,10 @@ Blood is pre-alpha, and nobody has audited this code. It is for learning, for te
 - The network's build of version 25 was not looked at: if it stops at sums in Poseidon that overflow, the machine would differ there.
 - `stellar.curves` and `stellar.lattice` are for public data only. How long they take depends on the numbers.
 
+## The node
+
+[Its page](core/node.md#limits) has them: it is not a validator, cannot send transactions, and only knows the newest state.
+
 ## The live view
 
 - It hears what one node passes on, and may miss transactions and ledgers.
@@ -39,7 +43,7 @@ Blood is pre-alpha, and nobody has audited this code. It is for learning, for te
 
 ## The RPC server
 
-- It only reads history. `getLedgerEntries`, `simulateTransaction`, `sendTransaction`, `getFeeStats`, `getVersionInfo` and answers with `xdrFormat: "json"` are missing.
+- It only reads history. [The node](core/node.md) answers `getLedgerEntries` and `simulateTransaction`. `sendTransaction`, `getFeeStats`, `getVersionInfo` and answers with `xdrFormat: "json"` are missing.
 - It serves mainnet only, and from one unbroken run of ledgers: if some are missing, it starts after the last gap.
 - A search for events that has opened 1,000 ledgers ends its page there, with a cursor to go on.
 - Refusals have the official codes, but not always the official words.

@@ -24,6 +24,8 @@ A directory with `testnet` in its name does the same for testnet, any other one 
 | mainnet, from its first ledger | 1 to 1,000,000 | 0 and 1 | 85,302 |
 | mainnet, from twelve states in the archive | 12 times 5,000 | 1 to 9 | 27,867 |
 
+[The node](node.md#how-it-was-checked) does the same with the newest ledgers of mainnet as they come, in version 30. It began with the state of 2027-01-01 and closed 1,414 of them in its first hours, all with the right hash.
+
 ## By stellar-core itself
 
 No public network shows every version with everything in it, and what is in a public ledger has mostly gone well. `bench/town` makes up small towns instead, with ledgers of any version and any upgrade in between. People there trade, sponsor each other, take permissions away, call contracts and vote, and they get wrong whatever can be got wrong. The official stellar-core 30.0.0 then goes through what the engine wrote. It stops at the first ledger whose hash is not its own, and it writes down what every transaction did.
@@ -56,7 +58,7 @@ If core disagrees, `out/apply-bench against DIR CORE` shows what each of the two
 
 ## On single ledgers of mainnet
 
-Later states of mainnet are too large to hold in memory here. What is recorded about single ledgers shows if their transactions do the same, entry by entry:
+Most later states of mainnet were never put together here. What is recorded about single ledgers shows if their transactions do the same, entry by entry:
 
 - **Contract calls.** `bench/calls.py` gathers 64 ledgers, the upper part of the bucket list and what contracts read from a public RPC server, and `apply-bench calls` runs every call for which all of that is known. 52,707 calls from 15 such stretches gave the same results, events and fees and the same record of what changed, and two more differ only in rent that depends on a lifetime nobody shows any more. 7,150 did not run, because something that they read is missing or has changed since. Another 1,240 ran without an entry that is gone by now, and came out differently for that. In the versions 27 and 28, which had 372 of those, all of them turned out the same or did not run once one more level of buckets showed what was gone.
 - **Everything else.** In 255 ledgers of 2026-12-28, 27,871 transactions did the same and none did anything else. Another 8,469 meet entries that these ledgers do not show.

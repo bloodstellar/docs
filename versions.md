@@ -4,6 +4,7 @@ Three things change here: our own code, the language, and the network. Each has 
 
 | Release | Blood | Stellar protocol | Compared with |
 |---|---|---|---|
+| core 0.4.0 | 0.0.30 | 0 to 30 | stellar-core 30.0.0, stellar-rpc 30.0.1, the contract hosts of protocol 20 to 30 |
 | core 0.3.0 | 0.0.30 | 0 to 30 | stellar-core 30.0.0, stellar-rpc 30.0.1, the contract hosts of protocol 20 to 30 |
 | sdk 0.3.0 | 0.0.30 | 20 to 30, with core 0.3.0 | soroban-sdk 30.1.0, stellar-cli 30.1.0 |
 | core 0.2.0 | 0.0.30 | 0 to 30 | stellar-core 30.0.0, stellar-rpc 30.0.1, the contract hosts of protocol 20 to 29 |
