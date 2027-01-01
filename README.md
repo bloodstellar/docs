@@ -7,7 +7,7 @@
 
 # docs
 
-Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, and what was measured. These pages describe release 0.4.0 of `core` and 0.3.0 of `sdk`.
+Guides for [Blood Stellar](https://github.com/bloodstellar), how it is checked, and what was measured. These pages describe release 0.5.0 of `core` and 0.3.0 of `sdk`.
 
 ## Contracts
 
