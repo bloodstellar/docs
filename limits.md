@@ -6,7 +6,7 @@ Blood is pre-alpha, and nobody has audited this code. It is for learning, for te
 
 - On the public networks, no ledgers of the versions 10 to 23 and 26 to 29 have been closed whole, down to the hash of the header. In these versions that was only done with [made-up networks](core/verification.md#by-stellar-core-itself).
 - The ledger that took mainnet to version 24 has not been closed itself. The engine makes the repair that belongs to it as stellar-core does, but that was shown in made-up networks.
-- The whole state is held in memory, and entries that are gone keep their place in it. That is enough for testnet and futurenet, not for mainnet today.
+- The whole state is held in memory, and entries that are gone keep their place in it. That is enough for futurenet, whose state takes 6 MB in the archive, and for the early ledgers of testnet and mainnet. Today those two have 2.8 GB and 4.7 GB there, packed, and more once unpacked.
 
 ## Contracts
 
