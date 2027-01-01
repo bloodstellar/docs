@@ -7,9 +7,13 @@ flowchart TB
   apply["apply: closes ledgers"] --> buckets["buckets: hashes the state"]
   apply --> tx["tx: transactions and signatures"]
   host["host: contracts in the official host"] --> apply
+  machine["machine: contracts in Blood"] --> apply
+  machine --> engine["engine: runs WebAssembly"]
   buckets --> state["state: entries of the ledger"]
   scp["scp: consensus"] --> xdr
-  overlay["overlay: talks to nodes"] --> xdr
+  live["live: shows what a node tells"] --> overlay["overlay: talks to nodes"]
+  live --> scp
+  overlay --> xdr
   archive["archive: checks history files"] --> xdr
   rpc["rpc: serves ledgers"] --> ledger["ledger: walks through the bytes"]
   tx --> xdr["xdr: the wire format"]
@@ -27,7 +31,7 @@ flowchart TB
 
 ## What is not written in Blood
 
-Contracts run in `soroban-env-host`, the official host in Rust, as they do in stellar-core. What happens around a call is in Blood: footprints, limits, fees, rent, stages, restoring, and the search for entries that nobody pays for. Blood's own TLS and cryptography do the rest.
+When ledgers are applied, contracts run in `soroban-env-host`, the official host in Rust, as they do in stellar-core. There is [a machine for them in Blood](machine.md) too, which is only used if you ask for it. What happens around a call is in Blood: footprints, limits, fees, rent, stages, restoring, and the search for entries that nobody pays for. Blood's own TLS and cryptography do the rest.
 
 ## Generated code
 

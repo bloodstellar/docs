@@ -1,7 +1,8 @@
 """Checks the pages of this repository.
 
 usage: python3 tools/check.py            links, characters, and code against the other repositories
-       python3 tools/check.py project DIR    writes the project of the first page into DIR
+       python3 tools/check.py project DIR    compares the files of the first page with those in DIR,
+                                             which `contract new` has made
 
 Code below a comment such as `<!-- sdk/examples/counter/main.blood -->` has to be in that file. The
 repositories are expected next to this one, or in the folder that REPOS names.
@@ -63,15 +64,16 @@ def check():
 
 
 def project(folder):
-  folder = pathlib.Path(folder)
-  folder.mkdir(parents=True, exist_ok=True)
-  for place, name, block in CODE.findall((ROOT / "sdk/first-contract.md").read_text()):
-    if place == "project":
-      (folder / name).write_text(block)
+  files = [(n, b) for p, n, b in CODE.findall((ROOT / "sdk/first-contract.md").read_text()) if p == "project"]
+  wrong = [name for name, block in files if (pathlib.Path(folder) / name).read_text() != block]
+  for name in wrong:
+    print(f"sdk/first-contract.md: {name} is not the same in {folder}")
+  print(f"{len(files)} files, {len(wrong)} problems")
+  return bool(wrong) or not files
 
 
 if __name__ == "__main__":
   if sys.argv[1:2] == ["project"]:
-    project(sys.argv[2])
+    sys.exit(project(sys.argv[2]))
   else:
     sys.exit(check())

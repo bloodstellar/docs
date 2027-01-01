@@ -4,6 +4,7 @@ It makes the file of a contract, puts it on a network and calls it. [Your first 
 
 | Command | What it does |
 |---|---|
+| `contract new NAME` | Starts a project in the folder `NAME`, with a contract that counts and a test for it |
 | `contract build PACKAGE [FILE]` | Makes the file of a contract, by default `out/contracts/PACKAGE.wasm`. Each `--note NAME=TEXT` puts a note in it that everyone can read. |
 | `contract sizes PACKAGE` | Shows which functions take the most room in it |
 | `contract shrink FILE SMALLER` | Writes a contract in any language with less code |

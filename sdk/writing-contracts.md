@@ -1,6 +1,6 @@
 # Writing contracts
 
-The code on this page is from the [examples](https://github.com/bloodstellar/sdk/tree/v0.1.0/examples). Names from the library are written in full, as everywhere in Blood: `stellar.sdk.Address`.
+The code on this page is from the [examples](https://github.com/bloodstellar/sdk/tree/v0.2.0/examples). Names from the library are written in full, as everywhere in Blood: `stellar.sdk.Address`.
 
 ## What others see, and what it does
 
@@ -122,7 +122,7 @@ struct About { decimals: u32, name: stellar.sdk.String, symbol: stellar.sdk.Stri
 
 ## An account that decides itself
 
-A contract with a function `check_auth` can be an account. The network asks it whenever something wants its permission. [examples/account](https://github.com/bloodstellar/sdk/tree/v0.1.0/examples/account) belongs to several people, and enough of them have to sign.
+A contract with a function `check_auth` can be an account. The network asks it whenever something wants its permission. [examples/account](https://github.com/bloodstellar/sdk/tree/v0.2.0/examples/account) belongs to several people, and enough of them have to sign.
 
 ## Good to know
 

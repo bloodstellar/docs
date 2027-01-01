@@ -4,14 +4,14 @@ This page takes a counter from an empty folder to testnet. It takes about ten mi
 
 ## What you need
 
-- [Blood](https://github.com/anomalyco/blood) 0.0.28, on a Mac with Apple silicon or on Linux with x86_64
+- [Blood](https://github.com/anomalyco/blood) 0.0.30, on a Mac with Apple silicon or on Linux with x86_64
 - `wasm-ld`, from [LLD](https://lld.llvm.org) 23 or newer: `brew install lld`, or `clang-23` and `lld-23` from [apt.llvm.org](https://apt.llvm.org) on Ubuntu, whose own LLVM is too old. Homebrew does not put it on your path, so run `export PATH="$(brew --prefix lld)/bin:$PATH"` too.
 - [Rust](https://rustup.rs) and git, to build the official contract host for the tests
 
 ## Get the tools
 
 ```sh
-git clone --branch v0.1.0 https://github.com/bloodstellar/sdk
+git clone --branch v0.2.0 https://github.com/bloodstellar/sdk
 cd sdk
 blood build contract.main -o out/contract
 export PATH="$PWD/out:$PATH"
@@ -23,25 +23,30 @@ The last export tells the linker where the host is. It takes two minutes the fir
 
 ## Start a project
 
-Make a folder `hello` with three files. `package.blood` says what the contract uses and what each part may do:
+```sh
+contract new hello
+```
+
+This makes a folder `hello` with three files and a `.gitignore`. The name is also that of the package, so it takes small letters, digits and `_`. `package.blood` says what the contract uses and what each part may do:
 
 <!-- project package.blood -->
 ```blood
 Package {
   name: "hello"
-  toolchain: "0.0.28"
+  version: "0.1.0"
+  toolchain: "0.0.30"
   ffi: Ffi { symbols: ["contract"] }
   deps: [
     Dep {
       name: "stellar.sdk"
-      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.1.0", path: "lib" }
+      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.2.0", path: "lib" }
       allow_ffi: true
     }
   ]
   test_deps: [
     Dep {
       name: "stellar.testing"
-      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.1.0", path: "testing" }
+      source: .Git { url: "https://github.com/bloodstellar/sdk.git", tag: "v0.2.0", path: "testing" }
       caps: [.Env, .Fs, .Process]
       allow_ffi: true
     }

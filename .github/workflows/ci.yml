@@ -15,12 +15,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: bloodstellar/core
-          ref: v0.1.0
+          ref: v0.2.0
           path: core
       - uses: actions/checkout@v7
         with:
           repository: bloodstellar/sdk
-          ref: v0.1.0
+          ref: v0.2.0
           path: sdk
       - run: python3 docs/tools/check.py
 
@@ -35,9 +35,9 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: bloodstellar/sdk
-          ref: v0.1.0
+          ref: v0.2.0
           path: sdk
-      - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.28
+      - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.30
         with:
           working-directory: sdk
       - run: |
@@ -49,6 +49,7 @@ jobs:
           echo "LIBRARY_PATH=$(sh tools/host.sh)" >> "$GITHUB_ENV"
         working-directory: sdk
       - run: |
+          contract new hello
           python3 docs/tools/check.py project hello
           cd hello
           blood pkg lock

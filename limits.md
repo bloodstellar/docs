@@ -16,6 +16,20 @@ Blood is pre-alpha, and nobody has audited this code. It is for learning, for te
 - The tests need the official host, which has to be built with Rust once.
 - It was made on a Mac with Apple silicon. On Linux only the automatic checks run, on x86_64, and nobody has tried Windows.
 
+- Contracts and their tests need the version of Blood that the release names. `blood` finds it by itself if it is installed or may be downloaded.
+
+## Contracts without the official host
+
+- `stellar.machine` does calls. Ledgers are still applied with the official host, and `sdk` tests with it too.
+- Little of protocol 20 and 21 is left on mainnet: 17 and 45 calls could be compared. The rest of the evidence for these two is made up.
+- The network's build of version 25 was not looked at: if it stops at sums in Poseidon that overflow, the machine would differ there.
+- `stellar.curves` and `stellar.lattice` are for public data only. How long they take depends on the numbers.
+
+## The live view
+
+- It hears what one node passes on, and may miss transactions and ledgers.
+- It checks the signatures of a ledger against a list of usual validators in the code, and not against quorum sets from the network. The list gets old.
+
 ## The network on your computer
 
 - It forgets everything when it ends, and transactions once there are 10,000 newer ones.

@@ -4,6 +4,8 @@ Three things change here: our own code, the language, and the network. Each has 
 
 | Release | Blood | Stellar protocol | Compared with |
 |---|---|---|---|
+| core 0.2.0 | 0.0.30 | 0 to 30 | stellar-core 30.0.0, stellar-rpc 30.0.1, the contract hosts of protocol 20 to 29 |
+| sdk 0.2.0 | 0.0.30 | 20 to 30, with core 0.2.0 | soroban-sdk 30.1.0, stellar-cli 30.1.0 |
 | core 0.1.0 | 0.0.28 | 0 to 30 | stellar-core 30.0.0, stellar-rpc 30.0.1 |
 | sdk 0.1.0 | 0.0.28 | 20 to 30, with core 0.1.0 | soroban-sdk 30.1.0, stellar-cli 30.1.0 |
 
@@ -38,4 +40,4 @@ A new protocol version comes to testnet first. Support for it is a new middle nu
 
 1. Read the changelog.
 2. Change the tag in your `package.blood`, and `toolchain` if the table above says so.
-3. Run `blood pkg lock` and your tests. If you moved to another Blood, build the host again with `sh tools/host.sh`.
+3. Run `blood pkg update` and your tests. If you moved to another Blood, build the host again with `sh tools/host.sh`.
