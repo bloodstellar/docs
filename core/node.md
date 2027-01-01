@@ -93,8 +93,8 @@ The network keeps its state in a list of sorted files, the buckets, and hashes t
 
 - **A small index for each file** tells where in it an entry may be. Together they take about 75 MB for 97 million entries.
 - **Most entries are read from disk when a ledger needs them.** Offers, pools, the code of contracts and settings stay in memory.
-- **Before a ledger closes, the node looks up what its transactions name.** If one asks for more on the way, as path payments do, the ledger starts again with that.
-- **Every 2,000 ledgers it empties its memory** down to what it began with, and takes out files that nobody needs any more.
+- **Before a ledger closes, the node looks up what its transactions name.** If one asks for more on the way, as path payments do, the ledger starts again with that, and looks further ahead.
+- **Every 64 ledgers it forgets what it read from disk**, and takes out files that nobody needs any more. Otherwise its memory would grow with every ledger.
 
 In a program of your own, `stellar.node.Node` does all of this. `follow/` is an example.
 
